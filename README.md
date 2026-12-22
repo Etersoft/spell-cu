@@ -37,8 +37,9 @@ python3 -m pytest
 LANG=C.UTF-8 hunspell -d dist/cu -l текст.txt      # без UTF-8 в локали hunspell молча пропускает кириллицу
 ```
 
-Проверено со `spell-tools` от 2026-12-22: на текстах без заглавных результат тот же, но его сборка пока отвергает
-`Оу҆́бѡ` с прописной буквы, а `cu-noaccent` — слова, где знаки стоят. `tools/build_hunspell.py` умеет и то, и другое.
+`spell-tools` собирает hunspell, aspell, vim, bdic, cspell, расширения LibreOffice и Mozilla. Проверен его вывод
+hunspell: на текстах из раздела «Покрытие» он даёт тот же результат, что `tools/build_hunspell.py`. Отличие одно:
+`cu-noaccent` из `spell-tools` принимает только слова без знаков, а из `tools/build_hunspell.py` — и со знаками.
 
 Обновить данные из клонов источников: `python3 tools/import_sources.py КАТАЛОГ`.
 

@@ -13,6 +13,8 @@ authors = ["Vitaly Lipatov"]
 
 [input]
 files = ["data/*.tsv"]
+# The narrow ᲂ has no capital of its own: a sentence starts with Оу҆.
+equivalents = [["Оу҆", "ᲂу҆"], ["Оу", "ᲂу"]]
 
 [hunspell]
 aff = "hunspell.aff"
@@ -22,7 +24,7 @@ compress = true
 id = "default"
 description = "Full spelling: stress marks and breathings are required"
 exclude = ["unsure"]
-targets = ["hunspell", "oxt", "xpi", "wordlist"]
+targets = ["hunspell", "oxt", "xpi", "aspell", "vim", "bdic", "cspell", "wordlist"]
 
 [[variant]]
 id = "strict"
