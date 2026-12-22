@@ -29,8 +29,8 @@ def test_forms_are_synodal():
 
 def test_numerals():
     forms = [form for form, *_ in loosekey.rows(ROOT / 'data/numerals.tsv')]
-    assert len(forms) == 9999
-    assert {'а҃', 'рк҃є', '҂а҃', '҂ац҃ѕ'} <= set(forms)
+    assert len([f for f in forms if '_' not in f]) == 9999
+    assert {'а҃', 'рк҃є', '҂а҃', '҂ац҃ѕ', 'з҃і_й', 'в҃_ѧ'} <= set(forms)
 
 
 def test_civic_table():

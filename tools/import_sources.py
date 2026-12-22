@@ -5,6 +5,7 @@ usage: import_sources.py DIR    DIR holds hunspell-cu, translator, cu-md-sandbox
 """
 import collections
 import importlib.util
+import itertools
 import multiprocessing
 import pathlib
 import re
@@ -65,6 +66,12 @@ def numerals(units):
         yield orth.THOUSAND + thousands + orth.TITLO
         for n in units:
             yield orth.THOUSAND + thousands + n
+
+
+def ordinals(units):
+    """з҃і_й: the ending й with every numeral, as in hunspell-cu; the other endings met in the corpus up to 999."""
+    yield from (n + '_й' for n in numerals(units))
+    yield from (n + '_' + ending for n in units for ending in ('ѧ', 'е', 'ю', 'гѡ', 'мъ'))
 
 
 def main():
@@ -166,7 +173,8 @@ def main():
     write(ROOT / 'data/cu.tsv', [columns],
           ((w, ','.join(sorted(tags[w])) or '-', ','.join(sorted(sources[w]))) for w in good))
     write(ROOT / 'data/numerals.tsv', [columns],
-          ((n, 'num,titlo' if orth.TITLO in n else 'num', 'hunspell-cu') for n in numerals(units)))
+          ((n, 'num,titlo' if orth.TITLO in n else 'num', 'hunspell-cu')
+           for n in itertools.chain(numerals(units), ordinals(units))))
     write(ROOT / 'tables/cu-civic.tsv',
           ['form <TAB> titlos expanded <TAB> civil script <TAB> count. Written by tools/import_sources.py'], rows)
     write(ROOT / 'tables/rejected.tsv',
