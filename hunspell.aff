@@ -1,4 +1,4 @@
-# Hand-written part of the affix file; TRY, KEY, REP and MAP come from hunspell-cu.
+# Hand-written part of the affix file. TRY, KEY, REP and MAP are based on hunspell-cu.
 TRY ́еаноисвртлѧпмдꙋѣ҆ъікбгызшї̈юѡщч̆йжхьуᲂє҃ц̑̀ѵѿѻ҇фѳⷭ̾ѝѕ̏ѷꙗѐⷣѯⷪѱⷢⷬⷯⷤⷩⷡꙍⷧѽⷦⷱⷴⷠⷨⷥ
 WORDCHARS ́҆̈̆ᲂ҃̑̀҇ⷭ̾ѝ̏ѐⷣⷪⷢⷬⷯⷤⷩⷡⷧⷦⷱⷴⷠⷨⷥѧꙋѡѽꙗꙍ҂_
 KEY йцꙋкенгшщзхъ|фывапролджѣ|ѧчсмитьбю

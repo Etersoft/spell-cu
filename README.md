@@ -13,7 +13,7 @@
 | `tables/cu-civic.tsv` | форма → с раскрытыми титлами → гражданская запись с ударением → частота |
 | `tables/rejected.tsv` | формы источников, отклонённые правилами орфографии, с причиной |
 | `spell_cu/` | разбор орфографии и поиск по свободному ключу (Python, без зависимостей) |
-| `tools/` | импорт, сборка, замер покрытия, HIP → Unicode |
+| `tools/` | импорт, замер покрытия, HIP → Unicode |
 | `docs/morphology.md` | нужны ли аффиксы |
 
 Пометы: `rare` — встретилось не больше двух раз; `unsure` — редкая форма, которая отличается от частой
@@ -32,14 +32,12 @@
 
 ```
 spell-tools build --config dict.toml --out dist/   # все форматы
-python3 tools/build_hunspell.py                    # только hunspell и списки, без зависимостей
 python3 -m pytest
-LANG=C.UTF-8 hunspell -d dist/cu -l текст.txt      # без UTF-8 в локали hunspell молча пропускает кириллицу
+LANG=C.UTF-8 hunspell -d dist/hunspell/cu -l текст.txt # без UTF-8 в локали hunspell молча пропускает кириллицу
 ```
 
-`spell-tools` собирает hunspell, aspell, vim, bdic, cspell, расширения LibreOffice и Mozilla. Проверен его вывод
-hunspell: на текстах из раздела «Покрытие» он даёт тот же результат, что `tools/build_hunspell.py`. Отличие одно:
-`cu-noaccent` из `spell-tools` принимает только слова без знаков, а из `tools/build_hunspell.py` — и со знаками.
+`spell-tools` собирает hunspell, aspell, vim, bdic, cspell, расширения LibreOffice и Mozilla. Тесты проверяют
+только вывод hunspell; `spell-tools` они ищут в `$SPELL_TOOLS`, в `PATH` и в соседнем каталоге, иначе пропускаются.
 
 Обновить данные из клонов источников: `python3 tools/import_sources.py КАТАЛОГ`.
 

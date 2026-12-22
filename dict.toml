@@ -37,6 +37,7 @@ id = "noaccent"
 description = "Texts typed without stress marks and breathings"
 exclude = ["unsure"]
 transform = ["strip-accents", "strip-breathings", "dotted-i"]
+accept_marks = true
 targets = ["hunspell", "wordlist"]
 
 [transforms.dotted-i]
