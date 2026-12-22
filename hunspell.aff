@@ -1,0 +1,13 @@
+# Hand-written part of the affix file; TRY, KEY, REP and MAP come from hunspell-cu.
+TRY ́еаноисвртлѧпмдꙋѣ҆ъікбгызшї̈юѡщч̆йжхьуᲂє҃ц̑̀ѵѿѻ҇фѳⷭ̾ѝѕ̏ѷꙗѐⷣѯⷪѱⷢⷬⷯⷤⷩⷡꙍⷧѽⷦⷱⷴⷠⷨⷥ
+WORDCHARS ́҆̈̆ᲂ҃̑̀҇ⷭ̾ѝ̏ѐⷣⷪⷢⷬⷯⷤⷩⷡⷧⷦⷱⷴⷠⷨⷥѧꙋѡѽꙗꙍ҂_
+KEY йцꙋкенгшщзхъ|фывапролджѣ|ѧчсмитьбю
+BREAK 1
+BREAK _
+REP 3
+REP е҆ є҆
+REP Е҆ Є҆
+REP оу҆ ᲂу҆
+MAP 2
+MAP еѣє
+MAP оѡѻ

@@ -1,0 +1,42 @@
+schema = 1
+
+[dictionary]
+id = "cu"
+lang = "cu"
+name = "Church Slavonic (Synodal orthography)"
+description = "Word forms of Church Slavonic with stress marks, breathings and titlos"
+version = "0.1.0"
+date = "2026-12-22"
+license = "MIT"
+license_files = ["LICENSE"]
+authors = ["Vitaly Lipatov"]
+
+[input]
+files = ["data/*.tsv"]
+
+[hunspell]
+aff = "hunspell.aff"
+compress = true
+
+[[variant]]
+id = "default"
+description = "Full spelling: stress marks and breathings are required"
+exclude = ["unsure"]
+targets = ["hunspell", "oxt", "xpi", "wordlist"]
+
+[[variant]]
+id = "strict"
+description = "Full spelling, only forms met three times or more"
+exclude = ["unsure", "rare"]
+targets = ["hunspell", "wordlist"]
+
+[[variant]]
+id = "noaccent"
+description = "Texts typed without stress marks and breathings"
+exclude = ["unsure"]
+transform = ["strip-accents", "strip-breathings", "dotted-i"]
+targets = ["hunspell", "wordlist"]
+
+[transforms.dotted-i]
+replace = [["і", "ї"]]
+keep = true

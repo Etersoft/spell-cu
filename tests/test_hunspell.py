@@ -1,0 +1,40 @@
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import unicodedata
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+pytestmark = pytest.mark.skipif(not shutil.which('hunspell'), reason='no hunspell')
+
+
+@pytest.fixture(scope='module')
+def dist(tmp_path_factory):
+    out = tmp_path_factory.mktemp('dist')
+    subprocess.run([sys.executable, ROOT / 'tools/build_hunspell.py', out], check=True)
+    return out
+
+
+def misspelled(dist, name, words):
+    run = subprocess.run(['hunspell', '-d', dist / name, '-l'], input='\n'.join(words) + '\n', encoding='utf-8',
+                         capture_output=True, check=True, env={**os.environ, 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8'})
+    return run.stdout.split()
+
+
+FULL = ['глаго́летсѧ', 'Глаго́летсѧ', 'ᲂу҆́бѡ', 'Оу҆́бѡ', 'гдⷭ҇ь', 'Гдⷭ҇ь', 'ГДⷭ҇Ь', 'мі́ръ', '҂ац҃ѕ', 'з҃і']
+BARE = ['глаголетсѧ', 'разꙋмъ', 'ᲂубѡ', 'Оубѡ', 'ᲂу҆бѡ', 'мїръ', 'міръ', 'бжⷭ҇твеннагѡ']
+WRONG = ['глаголжтсѧ', 'разъꙋм']
+
+
+def test_full(dist):
+    assert misspelled(dist, 'cu', FULL) == []
+    assert misspelled(dist, 'cu', [unicodedata.normalize('NFD', w) for w in FULL]) == []
+    assert misspelled(dist, 'cu', ['глаголетсѧ', 'разꙋмъ', *WRONG]) == ['глаголетсѧ', 'разꙋмъ', *WRONG]
+
+
+def test_noaccent(dist):
+    assert misspelled(dist, 'cu-noaccent', FULL + BARE) == []
+    assert misspelled(dist, 'cu-noaccent', WRONG) == WRONG
