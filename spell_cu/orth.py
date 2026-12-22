@@ -107,6 +107,9 @@ def problems(word):
             found.append('stresses')
         if not stresses and vowels > 1 and not titlo:
             found.append('nostress')
+        # Without a mark above it, the i has its two dots; only numerals go without.
+        if re.search('і(?![\u0300-\u036f\u0483-\u0487\u2de0-\u2dff])', part) and not is_numeral(word):
+            found.append('dots')
         # Grave stands on a final vowel, or on the initial one in pronouns: и҆̀хъ, ꙗ҆̀же.
         if GRAVE in part and not re.search(f'{GRAVE}$|^(?:ᲂу|.)\u0308?{PSILI}{GRAVE}', part):
             found.append('grave')

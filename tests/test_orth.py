@@ -37,7 +37,7 @@ def test_correct_words_have_no_problems(word):
 
 @pytest.mark.parametrize('word, problem', [
     ('глаголетсѧ', 'nostress'), ('го̀споди', 'grave'), ('исповѣ́дꙋю', 'nobreathing'), ('вѣ́рую', 'uk'),
-    ('еди́ный', 'initial'), ('дꙋ́шꙋ́', 'stresses'), ('нра́в', 'ending'), ('д҃ї', 'numeral'), ('cло́во', 'chars'), ('г', 'letter')])
+    ('еди́ный', 'initial'), ('дꙋ́шꙋ́', 'stresses'), ('нра́в', 'ending'), ('д҃ї', 'numeral'), ('тре́тій', 'dots'), ('cло́во', 'chars'), ('г', 'letter')])
 def test_problems(word, problem):
     assert problem in orth.problems(word)
 
